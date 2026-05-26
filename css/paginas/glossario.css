@@ -1,0 +1,57 @@
+.container_glossario {
+    margin: 20px auto;
+    background-color: var(--rosaSec);
+    padding: 12px;
+    border-radius: 24px;
+}
+
+.container_glossario a {
+    color: var(--begeClaroSec) !important;
+}
+
+.glossario {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    align-items: center;
+    gap: 0; 
+    max-width: 1200px;
+}
+
+.glossario a {
+    text-decoration: none;
+    color: var(--begeSec);
+    font-size: 14px;
+    font-weight: bold;
+    padding: 5px 12px; 
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+}
+
+.glossario a span {
+    display: inline-block;
+    transition: color 0.2s ease, transform 0.2s ease;
+}
+
+.glossario a::after {
+    content: "|";
+    position: absolute;
+    right: -2px; 
+    color: rgba(251, 255, 235, 0.2); 
+    font-weight: lighter;
+    pointer-events: none;
+    transform: translateY(0);
+}
+
+.glossario a:last-child::after {
+    content: "";
+}
+
+.glossario a:hover span {
+    transform: translateY(-2px);
+}
+
+.glossario a:active {
+    color: var(--verdeClaroSec);
+}

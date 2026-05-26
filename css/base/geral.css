@@ -1,0 +1,72 @@
+:root {
+    /* CORES */
+    /* primarias */
+    --marromPri: #4D271A;
+    --rosaPri: #EB858E;
+    --begePri: #FFF3D4;
+
+    /* secundarias */
+    --begeClaroSec: #FBFFEB;
+    --begeSec: #fbe2bf;
+    --rosaSec: #DC939B;
+    --marromSec: #A86443;
+    --verdeMusgoSec: #AFBC74;
+    --verdeClaroSec: #ccd897;
+
+    /* espaçamentos fluidos */
+    --espaco-pequeno: clamp(8px, 1vw, 12px);
+    --espaco-medio: clamp(16px, 2vw, 24px);
+    --espaco-grande: clamp(32px, 4vw, 48px);
+}
+
+/* FONTES */
+@font-face {
+    font-family: 'Coustard Regular';
+    src: url(../tipografia/Coustard/Coustard-Regular.ttf);
+}
+
+@font-face {
+    font-family: 'Quicksand';
+    src: url(../tipografia/Quicksand/Quicksand-VariableFont_wght.ttf);
+}
+
+@font-face {
+    font-family: 'Montserrat';
+    src: url(../tipografia/Montserrat/Montserrat-VariableFont_wght.ttf);
+}
+
+/* GERAL */
+*{
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    background-color: var(--begePri);
+    color: var(--marromPri);
+    font-family: 'Quicksand';
+    font-size: clamp(14px, 1.1vw, 16px);
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+}
+
+/* SELECAO DE TEXTO */
+::selection {
+  background-color: var(--marromSec);
+  color: var(--begePri);
+}
+/* garante compatibilidade com versoes antigas do Firefox */
+::-moz-selection {
+  background-color: var(--marromSec);
+  color: var(--begePri);
+}
+
+/* SELECAO DE ICONES */
+.material-symbols-rounded {
+    user-select: none;
+    -webkit-user-select: none;
+    -moz-user-select: none;
+    -ms-user-select: none;
+}

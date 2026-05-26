@@ -1,0 +1,24 @@
+.barra_subcategorias {
+    background-color: var(--begeSec);
+    padding: 15px 0;
+    text-align: center;
+    border-bottom: 1px solid var(--verdeClaroSec);
+}
+
+.barra_subcategorias ul {
+    list-style: none;
+    display: flex;
+    justify-content: center;
+    gap: 20px;
+}
+
+.barra_subcategorias a {
+    text-decoration: none;
+    color: var(--marromSec);
+    font-weight: bold;
+    text-transform: lowercase;
+}
+
+.barra_subcategorias a:hover {
+    color: var(--rosaPri)
+}

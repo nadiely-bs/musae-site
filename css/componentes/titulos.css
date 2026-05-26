@@ -1,0 +1,103 @@
+.container_titulo_btn {
+    display: flex;
+    justify-content: center; 
+    align-items: center; 
+    position: relative;
+    width: 100%;
+    margin-top: 0;
+}
+
+.titulo {
+    margin-top: var(--espaco-grande);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.titulo h1 {
+    margin: 0;
+    padding: 0;
+    color: var(--rosaPri);
+    font-size: clamp(30px, 4vw, 56px);
+    font-family: 'Coustard Regular';
+    font-weight: normal;
+    line-height: 1.2;
+}
+
+.titulo_bolinha {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: clamp(16px, 3vw, 32px);
+    font-family: 'Coustard Regular';
+    color: var(--rosaPri);
+    flex-wrap: wrap;
+}
+
+.subtitulo p {
+    font-family: 'Quicksand';
+    font-weight: bold;
+    font-size: clamp(14px, 1.4vw, 18px);
+    text-align: center;
+    color: var(--marromSec);
+    margin-top: var(--espaco-pequeno);
+    margin-bottom: var(--espaco-grande);
+
+    max-width: 800px;
+    margin-left: auto;
+    margin-right: auto;
+}
+
+/* BOLINHAS */
+/* bolinha direita */
+.titulo_bolinha::before {
+    content: "";
+    width: clamp(10px, 1.2vw, 18px);
+    height: clamp(10px, 1.2vw, 18px);
+    background: var(--verdeClaroSec);
+    border-radius: 50%;
+    box-shadow: calc(clamp(10px, 1.2vw, 18px) * -1.7) 0 0 calc(clamp(10px, 1.2vw, 18px) * -0.2) var(--verdeClaroSec);
+
+    animation: bolinhaEsquerda 2s ease forwards;
+}
+
+/* bolinha esquerda */
+.titulo_bolinha::after {
+    content: "";
+    width: clamp(10px, 1.2vw, 18px);
+    height: clamp(10px, 1.2vw, 18px);
+    background: var(--verdeClaroSec);
+    border-radius: 50%;
+    box-shadow: calc(clamp(10px,1.2vw,18px) * 1.7) 0 0 calc(clamp(10px,1.2vw,18px) * -0.2) var(--verdeClaroSec);
+
+    animation: bolinhaDireita 2s ease forwards;
+}
+
+/* animação das bolinhas */
+@keyframes bolinhaEsquerda {
+    0% {
+        opacity: 0;
+        transform: translateX(-40px) scale(0.6);
+    }
+    60% {
+        transform: translateX(5px) scale(1.1);
+    }
+    100% {
+        opacity: 1;
+        transform: translateX(0) scale(1);
+    }
+}
+
+@keyframes bolinhaDireita {
+    0% {
+        opacity: 0;
+        transform: translateX(40px) scale(0.6);
+    }
+    60% {
+        transform: translateX(-5px) scale(1.1);
+    }
+    100% {
+        opacity: 1;
+        transform: translateX(0) scale(1);
+    }
+}

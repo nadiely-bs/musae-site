@@ -1,0 +1,17 @@
+/* base e configurações */
+@import url('base/geral.css');
+
+/* componentes */
+@import url('componentes/cabecalho.css');
+@import url('componentes/rodape.css');
+@import url('componentes/titulos.css');
+@import url('componentes/btn_filtros.css');
+@import url('componentes/listagem_filtros.css');
+@import url('componentes/links_subcategorias.css');
+
+/* páginas e tipos específicos */
+@import url('paginas/home.css');
+@import url('paginas/formulario.css');
+@import url('paginas/glossario.css');
+@import url('paginas/listagem_receitas.css');
+@import url('paginas/listagem_blog.css');
