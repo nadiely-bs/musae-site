@@ -1,120 +1,122 @@
-.listagem_container {
-    display: flex;
-    align-items: flex-start;
-    gap: var(--espaco-grande);
-    padding: 20px var(--espaco-grande);
-    min-height: 80vh;
-}
-
-.sidebar_filtros {
+.sidebar-filtros {
     display: none;
     width: 250px;
     flex-shrink: 0;
-    background-color: var(--begeSec);
+    background-color: var(--bege-medio);
     padding: 20px;
     border-radius: 12px;
     position: sticky;
-    top: 24px;
-    max-height: calc(100vh - 40px); 
-    overflow-y: auto; 
+    top: calc(12vh + 20px);
+    height: calc(100vh - 12vh - 40px);
+    /* display: flex; */
+    flex-direction: column;
+}
+
+.sidebar-filtros form {
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+    overflow: hidden;
+}
+
+.conteudo-filtros {
+    flex-grow: 1;
+    overflow-y: auto;
+    padding-right: 24px;
     scrollbar-width: thin; 
-    scrollbar-color: var(--rosaSec) transparent;
+    scrollbar-color: var(--marrom-claro) transparent;
 }
 
-.sidebar_filtros.active {
-    display: block;
+.sidebar-filtros.active {
+    display: flex;
 }
 
-.conteudo_listagem {
+.conteudo-listagem {
     flex-grow: 1;
     min-width: 0;
 }
 
-.sidebar_filtros h3 {
-    color: var(--verdeMusgoSec);
+.sidebar-filtros h3 {
+    color: var(--verde-musgo); 
     font-size: clamp(14px, 1.2vw, 18px);
     font-weight: bold;
     margin: 10px 0 20px 0;
-    border-bottom: 2px solid var(--rosaSec);
+    border-bottom: 2px solid var(--rosa);
 }
 
-.sidebar_filtros select {
+.sidebar-filtros select {
     width: 100%;
     padding: clamp(6px, 0.6vw, 12px);
     margin-bottom: var(--espaco-pequeno);
-    border: none;
-    border-radius: 24px;
-    background-color: var(--begeClaroSec);
-    color: var(--marromSec);
+    /* border: 2px solid var(--marrom-claro);     */
+    border-radius: 12px;
+    background-color: var(--bege-claro);
+    color: var(--marrom-claro);
     font-size: clamp(12px, 0.8vw, 14px);
 }
 
-.sidebar_filtros select:focus {
-    outline: none;
-    box-shadow: 3px 3px #dc939c79;
+.sidebar-filtros select:focus {
+    box-shadow: 0 0 3px var(--transparencia-marrom);
 }
 
-.grupo_filtro {
+.grupo-filtro {
     display: flex;
     flex-direction: column;
     gap: 8px;
+    margin-bottom: 20px;
 }
 
-.grupo_filtro label {
+.grupo-filtro label {
     font-size: 0.9rem;
-    color: var(--marromSec);
+    color: var(--marrom-claro);
     cursor: pointer;
-
     display: inline-flex;
     align-items: center;
     gap: 8px;
 }
 
 /* BOTAO APLICAR */
-.btn_aplicar_filtros {
-    --button_radius: 2em;
-    --button_color: var(--rosaPri);
-    --button_outline_color: #d96973;
-
+.btn-aplicar-filtros {
     display: block;
-    margin: var(--espaco-medio) auto 0 auto;
+    margin-top: 16px;
     width: 100%;
+    max-width: 600px;
     font-family: 'Quicksand';
     font-size: clamp(14px, 1.2vw, 18px);
     font-weight: 500;
     border: none;
     cursor: pointer;
-    border-radius: var(--button_radius);
-    background: var(--button_outline_color);
+    border-radius: var(--btn-radius);
+    background: var(--btn-hover-cor);
+    flex-shrink: 0; /* impede o botão de achatar caso a tela diminua verticalmente */
 }
 
-.btn_aplicar_filtros .btn_top_aplicar_filtros {
+.btn-aplicar-filtros .btn-top-aplicar-filtros {
     display: block;
     width: 100%;
-    border-radius: var(--button_radius);
-    padding: clamp(6px, 0.6vw, 12px);
-    background: var(--button_color);
-    color: var(--begeClaroSec);
+    border-radius: var(--btn-radius);
+    padding: clamp(10px, 0.6vw, 12px);
+    background: var(--rosa);
+    color: var(--bege-claro);
     transform: translateY(-0.2em);
     transition: transform 0.1s ease;
 }
 
-.btn_aplicar_filtros:hover .btn_top_aplicar_filtros {
+.btn-aplicar-filtros:hover .btn-top-aplicar-filtros {
     transform: translateY(-0.33em);
 }
 
-.btn_aplicar_filtros:active .btn_top_aplicar_filtros {
+.btn-aplicar-filtros:active .btn-top-aplicar-filtros {
     transform: translateY(0);
 }
 
-.grupo_filtro input[type="checkbox"] {
+.grupo-filtro input[type="checkbox"] {
     appearance: none;
     -webkit-appearance: none;
-
     width: 18px;
     height: 18px;
-    border: 2px solid var(--marromSec);
-    background-color: var(--begeClaroSec);
+    border: 2px solid var(--marrom-claro);
+    background-color: var(--bege-claro);
     border-radius: 4px;
     cursor: pointer;
     position: relative;
@@ -124,21 +126,72 @@
     margin: 0;
 }
 
-.grupo_filtro input[type="checkbox"]:checked {
-    background-color: var(--marromSec);
+.grupo-filtro input[type="checkbox"]:checked {
+    background-color: var(--marrom-claro);
 }
 
-.grupo_filtro input[type="checkbox"]::before {
+.grupo-filtro input[type="checkbox"]::before {
     content: "";
     width: 5px;
     height: 9px;
-    border: solid var(--begeClaroSec);
+    border: solid var(--bege-claro);
     border-width: 0 2px 2px 0;
     transform: rotate(45deg);
     opacity: 0;
     margin-top: -2px;
 }
 
-.grupo_filtro input[type="checkbox"]:checked::before {
+.grupo-filtro input[type="checkbox"]:checked::before {
     opacity: 1;
+}
+
+
+.topo-listagem-blog {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 20px;
+    padding: 0 2rem;
+    margin-top: 2rem;
+}
+.topo-listagem-blog .container-explorando {
+    padding: 0;
+    margin: 0;
+}
+
+.form-ordenacao-horizontal {
+    display: flex;
+    align-items: center;
+}
+
+.grupo-ordenacao-horizontal {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.grupo-ordenacao-horizontal label {
+    font-family: 'Quicksand', sans-serif;
+    color: var(--marrom-claro);
+    font-weight: bold;
+    font-size: 14px;
+    white-space: nowrap;
+}
+
+.grupo-ordenacao-horizontal select {
+    padding: 8px 16px;
+    border: 2px solid var(--bege-medio);
+    border-radius: 12px;
+    background-color: var(--bege-claro);
+    color: var(--marrom-claro);
+    font-family: 'Quicksand', sans-serif;
+    font-size: 14px;
+    cursor: pointer;
+    outline: none;
+    transition: box-shadow 0.2s ease;
+}
+
+.grupo-ordenacao-horizontal select:focus {
+    box-shadow: 0 0 3px var(--transparencia-marrom);
 }

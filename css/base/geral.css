@@ -1,22 +1,36 @@
 :root {
     /* CORES */
     /* primarias */
-    --marromPri: #4D271A;
-    --rosaPri: #EB858E;
-    --begePri: #FFF3D4;
+    --marrom: #4d271a;
+    --rosa: #eb858e;
+    --bege: #ffefd8;
 
     /* secundarias */
-    --begeClaroSec: #FBFFEB;
-    --begeSec: #fbe2bf;
-    --rosaSec: #DC939B;
-    --marromSec: #A86443;
-    --verdeMusgoSec: #AFBC74;
-    --verdeClaroSec: #ccd897;
+    --bege-claro: #fcffeb;
+    --bege-medio: #f7e7cc;
+    --rosa-claro: #eb858e;
+    --marrom-claro: #a86443;
+    --verde-musgo: #afbc74;
+    --verde-claro: #d6e1a9;
+
+
+    --transparencia-bege: rgb(252, 255, 235, 0.2);
+    --transparencia-rosa: rgb(235, 133, 142, 0.2);
+    --transparencia-marrom: rgb(77, 39, 26, 0.1);
+    --transparencia-sombra: rgb(252, 255, 235, 0.2);
 
     /* espaçamentos fluidos */
-    --espaco-pequeno: clamp(8px, 1vw, 12px);
-    --espaco-medio: clamp(16px, 2vw, 24px);
+    --espaco-pequeno: clamp(12px, 1.2vw, 14px);
+    --espaco-medio: clamp(20px, 2vw, 24px);
     --espaco-grande: clamp(32px, 4vw, 48px);
+
+    --texto-normal: 16px;
+    --texto-apoio: 14px;
+    --texto-pequeno: 12px;
+    
+    --btn-radius: 18px;
+    --btn-hover-cor: #d8757f;
+    --card-radius: 36px;
 }
 
 /* FONTES */
@@ -43,27 +57,30 @@
 }
 
 body {
-    background-color: var(--begePri);
-    color: var(--marromPri);
+    background-color: var(--bege);
+    color: var(--marrom);
     font-family: 'Quicksand';
     font-size: clamp(14px, 1.1vw, 16px);
     min-height: 100vh;
     display: flex;
     flex-direction: column;
 }
+a {
+    text-decoration: none;
+}
 
-/* SELECAO DE TEXTO */
+/* SELEÇÃO DE TEXTO */
 ::selection {
-  background-color: var(--marromSec);
-  color: var(--begePri);
+  background-color: var(--marrom-claro);
+  color: var(--bege);
 }
-/* garante compatibilidade com versoes antigas do Firefox */
+/* garante compatibilidade com versões antigas do Firefox */
 ::-moz-selection {
-  background-color: var(--marromSec);
-  color: var(--begePri);
+  background-color: var(--marrom-claro);
+  color: var(--bege);
 }
 
-/* SELECAO DE ICONES */
+/* SELEÇÃO DE ÍCONES */
 .material-symbols-rounded {
     user-select: none;
     -webkit-user-select: none;

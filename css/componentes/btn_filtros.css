@@ -1,4 +1,4 @@
-.btn_filtros .material-symbols-rounded {
+.btn-filtros .material-symbols-rounded {
     font-variation-settings:
     'FILL' 0,
     'wght' 400,
@@ -6,12 +6,12 @@
     'opsz' 24;
 
     font-size: 24px;
-    color: var(--begeClaroSec);
+    color: var(--bege-claro);
     line-height: 1;
     cursor: pointer;
 }
 
-.btn_filtros a {
+.btn-filtros a {
     position: absolute;
     right: 4vw;
     display: flex;
@@ -19,21 +19,25 @@
     transform: translateY(-50%);
     align-items: center;
     text-decoration: none;
-    color: var(--begeClaroSec);
+    color: var(--bege-claro);
     font-size: 16px;
-    background-color: var(--rosaSec);
+    background-color: var(--rosa);
     padding: 6px 16px;
     border-radius: 24px;
     border: none;
     transition: background-color 0.3s ease, transform 0.2s ease;
-    box-shadow: 0 2px 4px rgb(77, 39, 26, 0.1);
+    box-shadow: 0 2px 4px var(--transparencia-marrom);
     gap: 6px;
 }
 
-.btn_filtros a:active {
-    background-color: var(--verdeClaroSec);
+.btn-filtros a:hover {
+    transform: translateY(calc(-50% - 2px));
 }
 
-.btn_filtros a .material-symbols-rounded {
+.btn-filtros a:active {
+    background-color: var(--btn-hover-cor);
+}
+
+.btn-filtros a .material-symbols-rounded {
     position: static;
 }

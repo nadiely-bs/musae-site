@@ -1,9 +1,9 @@
 function buscar() {
     const input = document.getElementById('campoBusca').value.toLowerCase().trim();
-    const cards = document.querySelectorAll('.card_receita, .card_artigo');
+    const cards = document.querySelectorAll('.card-item');
     const mensagem = document.getElementById('mensagemNaoEncontrado');
     
-    // variável para contar quantos itens foram encontrados
+    // variável que conta quantos itens foram encontrados
     let totalVisiveis = 0;
 
     cards.forEach(card => {
@@ -14,7 +14,7 @@ function buscar() {
             totalVisiveis++;
         } 
         else {
-            card.style.display = "none"; // econde
+            card.style.display = "none"; // esconde
         }
     });
 

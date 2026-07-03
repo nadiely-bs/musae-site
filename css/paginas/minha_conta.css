@@ -1,0 +1,215 @@
+/* BOTÃO VOLTAR */
+.btn-voltar-fixo {
+    position: absolute;
+    left: 40px;
+    top: 140px;
+    background: var(--rosa);
+    color: var(--bege-claro);
+    width: 45px;
+    height: 45px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-decoration: none;
+    transition: 0.3s;
+    z-index: 10;
+}   
+
+.btn-voltar-fixo:hover {
+    background: var(--btn-hover-cor);
+}
+
+/* CONTAINER */
+.container-conta {
+    width: 85%;
+    max-width: 1000px;
+    margin: 20px auto 80px auto;
+    background: var(--bege-medio);
+    border-radius: var(--card-radius);
+    padding: 50px 60px;
+    display: flex;
+    align-items: flex-start;
+    gap: 60px;
+}
+
+/* LADO ESQUERDO */
+.card-usuario {
+    width: 35%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+}
+
+.container-foto {
+    position: relative;
+    margin-bottom: 15px;
+    width: 160px;
+    height: 160px;
+}
+
+.foto-perfil, .foto-usuario {
+    width: 160px;
+    height: 160px;
+    border-radius: 50%;
+    object-fit: cover;
+}
+
+.foto-usuario {
+    background: rgb(168, 100, 67, 0.1);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.foto-usuario span {
+    font-size: 160px;
+    color: var(--marrom-claro);
+}
+
+/* botao de editar foto */
+.btn-editar-foto {
+    position: absolute;
+    bottom: 5px;
+    right: 5px;
+    background: var(--marrom-claro);
+    color: var(--bege-claro);
+    width: 38px;
+    height: 38px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    transition: 0.3s;
+    box-shadow: 0 2px 5px rgb(77, 39, 26, 0.2);
+}
+
+.btn-editar-foto:hover {
+    background: #844d32;
+}
+
+.btn-editar-foto span {
+    font-size: 20px;
+}
+
+/* textos */
+.info-usuario h2 {
+    color: var(--marrom-claro);
+    font-size: 26px;
+    font-weight: bold;
+    margin-bottom: 5px;
+}
+
+.nivel-acesso {
+    color: var(--marrom-claro);
+    font-size: 13px;
+    margin-bottom: 25px;
+}
+
+/* favoritos/salvos */
+.botoes-usuario {
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    align-items: center;
+}
+
+.btn-tag {
+    width: 80%;
+    background: var(--rosa);
+    color: var(--bege-claro);
+    text-decoration: none;
+    padding: 8px 15px;
+    border-radius: var(--btn-radius);
+    display: flex;
+    align-items: center;
+    justify-content: flex-start;
+    gap: 10px;
+    font-size: 14px;
+    font-weight: 500;
+    transition: 0.3s;
+}
+
+.btn-tag span {
+    font-size: 18px;
+}
+
+.btn-tag:hover {
+    background: var(--btn-hover-cor);
+}
+
+
+/* LADO DIREITO */
+.area-dados {
+    width: 65%;
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+    padding-top: 15px;
+}
+
+.box-dado h3 {
+    color: #e294a3;
+    font-size: 16px;
+    font-weight: bold;
+    margin-bottom: 8px;
+}
+
+.input-fake {
+    background: #fff5e6;
+    border-radius: var(--btn-radius);
+    padding: 14px 25px;
+    color: var(--marromSec);
+    font-size: 14px;
+    font-weight: 500;
+    width: 100%;
+    box-sizing: border-box;
+}
+
+/* editar dados */
+.btn-editar-dados {
+    background: var(--rosa);
+    color: var(--bege-claro);
+    text-decoration: none;
+    padding: 15px;
+    border-radius: var(--btn-radius);
+    text-align: center;
+    font-size: 20px;
+    font-weight: bold;
+    margin-top: 20px;
+    transition: 0.3s;
+    width: 100%;
+    box-sizing: border-box;
+}
+
+.btn-editar-dados:hover {
+    background: var(--btn-hover-cor);
+}
+
+
+/* RESPONSIVIDADE */
+@media(max-width: 950px) {
+    .btn-voltar-fixo {
+        position: relative;
+        left: 20px;
+        top: 0;
+        margin-bottom: 20px;
+    }
+    
+    .container-conta {
+        flex-direction: column;
+        padding: 40px 30px;
+        gap: 30px;
+    }
+
+    .card-usuario, .area-dados {
+        width: 100%;
+    }
+
+    .btn-tag {
+        width: 100%;
+    }
+}

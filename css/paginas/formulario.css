@@ -1,156 +1,188 @@
-/* MENSAGEM DE SITUAÇÃO DO CADASTRO */
-.container_msg {
-    background-color: var(--marromSec);
-    border-radius: 64px;
-    display: block;
+/* MENSAGEM DE SITUAÇÃO DO CADASTRO / LOGIN */
+.container-msg {
+    display: block !important;
     width: fit-content;
-    text-align: center;
     margin: 0 auto var(--espaco-medio) auto;
-    padding: 10px 20px 10px 20px;;
+    padding: 10px 24px;
+    border-radius: 18px;
+    background-color: var(--marrom-claro);
+    text-align: center;
 }
 
-.mensagem_cadastro {
-    font-family: 'Montserrat';
-    color: var(--begeSec);
-    font-size: 16px;
+.msg-resultado {
+    display: block !important;
+    font-family: 'Montserrat', sans-serif;
+    font-size: var(--texto-apoio) !important;
+    color: var(--bege-medio) !important;
 }
 
-/* FORMULÁRIO */
-.container {
-    width: 70vw;
-    max-width: 800px;
-    margin: auto;
-    background: var(--begeSec);
-    padding: clamp(24px, 3vw, 40px);
-    border-radius: 25px;
+.erro-campo {
+    margin-bottom: var(--espaco-medio);
+    font-family: 'Montserrat', sans-serif;
+    font-size: 12px;
+    color: var(--marrom);
 }
 
-.container label {
-    color: var(--verdeMusgoSec);
-    font-size: clamp(14px, 1.2vw, 18px);
-    display: block;
-    margin-bottom: 4px;
-    font-weight: bold;
-}
-
-/* inputs */
-.campo_input {
-    font-family: 'Montserrat';
-    width: 100%;
-    padding: clamp(12px, 1.5vw, 16px) 45px clamp(12px, 1.5vw, 16px) 18px;
-    margin-bottom: var(--espaco-pequeno);
-    border: none;
-    border-radius: 24px;
-    background-color: var(--begeClaroSec);
-    color: var(--marromPri);
-    font-size: clamp(14px, 1vw, 16px);
-    transition: background-color 0.9s ease, border-style 0.5s ease, box-shadow 0.6s ease;
-}
-
-.campo_input:focus {
-    background-color: var(--begeClaroSec);
-    outline: none;
-    box-shadow: 3px 3px #dc939c79;
-}
-
-.campo_input::placeholder {
-    font-family: 'Montserrat';
-    color: var(--marromSec);
-}
-
-/* ICON SENHA */
-.container_senha .material-symbols-rounded {
-    font-variation-settings:
-    'FILL' 0,
-    'wght' 400,
-    'GRAD' 0,
-    'opsz' 24;
-
-    font-size: 24px;
-    color: var(--rosaPri);
+.icon-erro {
+    margin-left: 6px;
+    margin-right: 8px;
+    vertical-align: middle;
+    font-size: 12px;
+    color: var(--marrom-claro);
     line-height: 1;
-    cursor: pointer;
+    
+    font-variation-settings:
+        'FILL' 1,
+        'wght' 700,
+        'GRAD' 200,
+        'opsz' 48;
 
-    /* para que o usuário não selecione o icon */
+    /* impede o usuário de selecionar o ícone */
     user-select: none;
     -webkit-user-select: none;
     -moz-user-select: none;
     -ms-user-select: none;
 }
 
-.container_senha {
-    position: relative;
+/* FORMULÁRIO E CAMPOS */
+.container-form{
+    width: 70vw;
+    max-width: 800px;
+    margin: auto;
+    padding: clamp(24px, 3vw, 40px);
+    border-radius: var(--card-radius);
+    background: var(--bege-medio);
+}
+
+.label-input {
+    display: block;
+    margin-bottom: 4px;
+    font-family: inherit;
+    font-size: clamp(14px, 1vw, 18px);
+    font-weight: bold;
+    color: var(--verde-musgo);
+}
+
+.campo-input {
+    width: 100%;
+    margin-bottom: var(--espaco-pequeno);
+    padding: clamp(12px, 1vw, 16px) 45px clamp(12px, 1vw, 16px) 18px;
+    border: none;
+    border-radius: 18px;
+    box-sizing: border-box;
+    
+    font-family: 'Montserrat';
+    font-size: clamp(14px, 1vw, 16px);
+    color: var(--marrom);
+    background-color: var(--bege-claro);
+    
+    transition: background-color 0.9s ease, border-style 0.5s ease, box-shadow 0.6s ease;
+}
+
+.campo-input:focus {
+    outline: none;
+    background-color: var(--bege-claro);
+    box-shadow: 3px 3px var(--transparencia-rosa);
+}
+
+.campo-input::placeholder {
+    font-family: 'Montserrat';
+    color: var(--marrom-claro);
+}
+
+/* CONTAINER E ÍCONE DA SENHA */
+.container-senha {
     display: flex;
+    position: relative;
     align-items: center;
 }
 
-.container_senha span {
+.container-senha span {
     position: absolute;
     right: 15px;
     display: flex;
     align-items: center;
-    cursor: pointer;
     margin-bottom: var(--espaco-pequeno);
+    cursor: pointer;
 }
 
-/* BOTÃO CONFIRMAÇÃO */
-.botao_confirmar {
-    --button_radius: 2em;
-    --button_color: var(--rosaPri);
-    --button_outline_color: #d96973;
+.container-senha .material-symbols-rounded {
+    font-size: 24px;
+    color: var(--rosa);
+    line-height: 1;
+    cursor: pointer;
 
+    font-variation-settings:
+        'FILL' 0,
+        'wght' 400,
+        'GRAD' 0,
+        'opsz' 24;
+
+    /* impede o usuário de selecionar o ícone */
+    user-select: none;
+    -webkit-user-select: none;
+    -moz-user-select: none;
+    -ms-user-select: none;
+}
+
+/* BOTÃO DE CONFIRMAÇÃO */
+.btn-confirmar {
     display: block;
+    width: 100%;
+    max-width: 600px;
     margin: var(--espaco-medio) auto 0 auto;
-    width: 60%;
-    max-width: 500px;
+    border: none;
+    border-radius: var(--btn-radius);
+    background: var(--btn-hover-cor);
+    
     font-family: 'Quicksand';
     font-size: clamp(14px, 1.2vw, 18px);
     font-weight: 500;
-    border: none;
     cursor: pointer;
-    border-radius: var(--button_radius);
-    background: var(--button_outline_color);
 }
 
-.botao_confirmar .button_top {
+.btn-confirmar .btn-top {
     display: block;
     width: 100%;
-    border-radius: var(--button_radius);
-    padding: clamp(10px, 1.2vw, 14px);
-    background: var(--button_color);
-    color: var(--begeClaroSec);
+    padding: clamp(12px, 0.8vw, 14px);
+    border-radius: var(--btn-radius);
+    color: var(--bege-claro);
+    background: var(--rosa);
+    
     transform: translateY(-0.2em);
     transition: transform 0.1s ease;
 }
 
-.botao_confirmar:hover .button_top {
+.btn-confirmar:hover .btn-top {
     transform: translateY(-0.33em);
 }
 
-.botao_confirmar:active .button_top {
+.btn-confirmar:active .btn-top {
     transform: translateY(0);
 }
 
-/* LINK LOGIN */
-.login {
-    font-family: 'Montserrat';
-    text-align: center;
-    margin: var(--espaco-medio) auto 0 auto;
+/* LINKS ALTERNATIVOS */
+.link-alternativa {
     width: 90%;
     max-width: 600px;
-    color: var(--marromSec);
+    margin: var(--espaco-medio) auto 0 auto;
+    
+    font-family: 'Montserrat', sans-serif;
+    font-size: clamp(14px, 1vw, 16px);
+    color: var(--marrom);
+    text-align: center;
 }
 
-.login a {
+.link-alternativa a {
     position: relative;
-    color: var(--verdeMusgoSec);
     font-weight: bold;
+    color: var(--verde-musgo);
     text-decoration: none;
     cursor: pointer;
     transition: color 0.2s ease;
 }
 
-.login a::after {
+.link-alternativa a::after {
     content: "";
     position: absolute;
     left: 0;
@@ -161,63 +193,36 @@
     transition: width 0.3s ease;
 }
 
-.login a:hover::after {
+.link-alternativa a:hover::after {
     width: 100%;
 }
 
-.login a:active {
-    color: var(--rosaSec);
+.link-alternativa a:active {
+    color: var(--rosa);
 }
 
+/* TRATAMENTO DE AUTOFILL E RESPONSIVIDADE*/
 /* impede a mudança de estilo ao escolher um preenchimento já definido pelo navegador */
-.campo_input:-webkit-autofill,
-.campo_input:-webkit-autofill:hover,
-.campo_input:-webkit-autofill:focus,
-.campo_input:-webkit-autofill:active {
-    -webkit-box-shadow: 0 0 0px 1000px var(--begeClaroSec) inset;
-    -webkit-text-fill-color: var(--marromPri);
+.campo-input:-webkit-autofill,
+.campo-input:-webkit-autofill:hover,
+.campo-input:-webkit-autofill:focus,
+.campo-input:-webkit-autofill:active {
     transition: background-color 5000s ease-in-out 0s;
+    -webkit-box-shadow: 0 0 0px 1000px var(--bege-claro) inset;
+    -webkit-text-fill-color: var(--marrom);
 }
 
-
-/* mensagem de erro */
-.erro {
-    font-family: 'Montserrat';
-    color: #A86443;
-    font-size: 12px;
-    margin-bottom: var(--espaco-medio);
-}
-
-.icon_erro {
-    font-variation-settings:
-    'FILL' 1,
-    'wght' 700,
-    'GRAD' 200,
-    'opsz' 48;
-
-    font-size: 14px; 
-    vertical-align: middle;
-    margin-left: 6px; 
-    margin-right: 8px; 
-    color: var(--marromSec);
-
-    /* para que o usuário não selecione o icon */
-    user-select: none;
-    -webkit-user-select: none;
-    -moz-user-select: none;
-    -ms-user-select: none;
-}
-
-/* RESPONSIVIDADE EXTRA */
 @media (max-width: 600px) {
-    .container {
-        border-radius: 18px;
+    .container-form{
         padding: 24px;
+        border-radius: 18px;
     }
+    
     .titulo {
         margin-top: 20px;
     }
-    .campo_input {
+    
+    .campo-input {
         padding: 14px 40px 14px 16px;
     }
 }

@@ -1,14 +1,26 @@
-.container_glossario {
-    margin: 20px auto;
-    background-color: var(--rosaSec);
+/* ESTRUTURA GERAL */
+.wrapper-glossario-pagina {
+    max-width: 1200px;
+    margin: 0 auto 60px auto;
+    padding: 0 20px;
+    font-family: 'Quicksand', sans-serif;
+    box-sizing: border-box;
+}
+
+.container-glossario {
+    margin: 20px 0;
+    background-color: var(--rosa);
     padding: 12px;
     border-radius: 24px;
+    width: 100%;
+    box-sizing: border-box;
 }
 
-.container_glossario a {
-    color: var(--begeClaroSec) !important;
+.container-glossario a {
+    color: var(--bege-claro) !important;
 }
 
+/* ALFABETO */
 .glossario {
     display: flex;
     flex-wrap: wrap;
@@ -19,14 +31,14 @@
 }
 
 .glossario a {
-    text-decoration: none;
-    color: var(--begeSec);
-    font-size: 14px;
-    font-weight: bold;
-    padding: 5px 12px; 
-    position: relative;
     display: inline-flex;
     align-items: center;
+    position: relative;
+    padding: 5px 12px; 
+    font-size: 14px;
+    font-weight: bold;
+    text-decoration: none;
+    color: var(--bege-medio);
 }
 
 .glossario a span {
@@ -34,11 +46,12 @@
     transition: color 0.2s ease, transform 0.2s ease;
 }
 
+
 .glossario a::after {
     content: "|";
     position: absolute;
     right: -2px; 
-    color: rgba(251, 255, 235, 0.2); 
+    color: var(--transparencia-bege); 
     font-weight: lighter;
     pointer-events: none;
     transform: translateY(0);
@@ -48,10 +61,126 @@
     content: "";
 }
 
+/* INTERAÇÕES E LETRA ATIVA */
 .glossario a:hover span {
     transform: translateY(-2px);
 }
 
 .glossario a:active {
-    color: var(--verdeClaroSec);
+    color: var(--verde-claro);
+}
+
+/* destaca a letra selecionada no momento */
+.glossario a.active span {
+    padding: 6px 10px;
+    font-weight: 800;
+    color: var(--bege-claro) !important;
+    background-color: var(--verde-claro);
+    border-radius: 50px;
+    transform: translateY(-3px);
+    box-shadow: 0 4px 6px var(--transparencia-marrom);
+}
+
+/* RESULTADOS DA BUSCA */
+.resultados-glossario {
+    width: 100%;
+    margin-top: 40px;
+    text-align: left;
+}
+
+.resultados-glossario h2 {
+    color: var(--verde-musgo); 
+    margin-bottom: 24px;
+    font-size: 1.5rem;
+}
+
+.resultados-glossario h2 span {
+    color: var(--rosa);
+}
+
+.lista-resultados-glossario {
+    list-style: none; 
+    padding: 0; 
+    margin: 0;
+    width: 100%;
+}
+
+.glossario-vazio {
+    color: var(--marrom-claro); 
+    font-style: italic; 
+    text-align: left;
+    margin-top: 30px;
+}
+
+/* CARDS/ITENS DE RESULTADO (RECEITAS E ARTIGOS) */
+.item-glossario {
+    display: flex;
+    position: relative;
+    justify-content: space-between; 
+    align-items: center;
+    width: 100%; 
+    padding: 14px 18px; 
+    margin-bottom: 10px; 
+    background-color: var(--bege-medio); 
+    border-radius: 8px; 
+    box-sizing: border-box;
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.item-glossario:hover {
+    transform: translateX(4px);
+    box-shadow: 0 4px 8px var(--transparencia-marrom);
+}
+
+/* variações de borda lateral esquerda por tipo de post */
+.item-glossario.tipo-receita {
+    border-left: 4px solid var(--verde-musgo);
+}
+
+.item-glossario.tipo-artigo {
+    border-left: 4px solid var(--rosa);
+}
+
+.item-info-esquerda {
+    display: flex; 
+    align-items: center; 
+    gap: 12px;
+    position: relative;
+    pointer-events: none;
+}
+
+.item-info-esquerda span {
+    color: var(--marrom-claro); 
+    font-size: 1.05rem; 
+    font-weight: 500;
+}
+
+/* ÍCONES E LINKS INTERNOS DOS RESULTADOS */
+.icon-receita { color: var(--verde-musgo); }
+.icon-artigo { color: var(--rosa); }
+
+/* links de navegação */
+.link-ver-mais {
+    font-weight: bold; 
+    font-size: 0.9rem;
+    text-decoration: none; 
+    white-space: nowrap;
+}
+
+.link-ver-mais:hover {
+    text-decoration: underline;
+}
+
+/* cores dinâmicas para o botão ver mais */
+.link-receita { color: var(--verde-musgo); }
+.link-artigo { color: var(--rosa); }
+
+.link-ver-mais::after {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    z-index: 1;
 }

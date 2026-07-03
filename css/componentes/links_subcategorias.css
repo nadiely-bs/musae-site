@@ -1,24 +1,24 @@
-.barra_subcategorias {
-    background-color: var(--begeSec);
+.barra-subcategorias {
+    background-color: var(--bege-medio);
     padding: 15px 0;
     text-align: center;
-    border-bottom: 1px solid var(--verdeClaroSec);
+    border-bottom: 1px solid var(--verde-claro);
 }
 
-.barra_subcategorias ul {
+.barra-subcategorias ul {
     list-style: none;
     display: flex;
     justify-content: center;
     gap: 20px;
 }
 
-.barra_subcategorias a {
+.barra-subcategorias a {
     text-decoration: none;
-    color: var(--marromSec);
+    color: var(--marrom-claro);
     font-weight: bold;
     text-transform: lowercase;
 }
 
-.barra_subcategorias a:hover {
-    color: var(--rosaPri)
+.barra-subcategorias a:hover {
+    color: var(--rosa)
 }

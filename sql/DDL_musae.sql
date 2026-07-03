@@ -1,13 +1,16 @@
 CREATE DATABASE bd_musae;
 USE bd_musae;
 
+-- lembrar de analisar implementação do on delete cascade
+
 -- ==========================================================
 -- 1. ENTIDADES INDEPENDENTES
 -- ==========================================================
 
 CREATE TABLE usuarios (
     id_usuario INT AUTO_INCREMENT PRIMARY KEY,
-    nome_usuario VARCHAR(100) NOT NULL,
+    nome_usuario VARCHAR(16) NOT NULL,
+    sobrenome_usuario VARCHAR(70) NOT NULL,
     email_usuario VARCHAR(150) UNIQUE NOT NULL,
     senha_usuario VARCHAR(255) NOT NULL,
     img_usuario VARCHAR(100) NULL,
@@ -55,7 +58,7 @@ CREATE TABLE receitas (
     titulo_receita VARCHAR(150) NOT NULL,
     subtitulo_receita VARCHAR(300) NOT NULL,
     img_receita VARCHAR(100) NOT NULL,
-    dificuldade_receita ENUM('facil', 'media', 'dificil') NOT NULL,
+    dificuldade_receita ENUM('fácil', 'média', 'difícil') NOT NULL,
     tempo_preparo_receita TIME NOT NULL,
     texto_introducao_receita TEXT NOT NULL,
     porcoes_receita INT NOT NULL,
@@ -66,8 +69,8 @@ CREATE TABLE receitas (
     id_autor INT NOT NULL,
     id_subcategoria INT NOT NULL,
     
-    CONSTRAINT fk_receita_autor FOREIGN KEY (id_autor) REFERENCES usuarios(id_usuario),
-    CONSTRAINT fk_receita_subcat FOREIGN KEY (id_subcategoria) REFERENCES subcategorias(id_subcategoria)
+    CONSTRAINT fk_receita_autor FOREIGN KEY (id_autor) REFERENCES usuarios(id_usuario) ON DELETE CASCADE,
+    CONSTRAINT fk_receita_subcat FOREIGN KEY (id_subcategoria) REFERENCES subcategorias(id_subcategoria) ON DELETE CASCADE
 );
 
 CREATE TABLE receita_passos (
@@ -88,26 +91,37 @@ CREATE TABLE artigos (
     subtitulo_artigo VARCHAR(300) NOT NULL,
     img_artigo VARCHAR(100) NOT NULL,
     data_publicacao_artigo DATETIME DEFAULT CURRENT_TIMESTAMP NOT NULL,
-    visualizacoes INT DEFAULT 0,
+    visualizacoes_artigo INT DEFAULT 0,
     texto_introducao_artigo TEXT NOT NULL,
     
     id_autor INT NOT NULL,
     id_subcategoria INT NOT NULL,
     
-    CONSTRAINT fk_artigo_autor FOREIGN KEY (id_autor) REFERENCES usuarios(id_usuario),
-    CONSTRAINT fk_artigo_subcat FOREIGN KEY (id_subcategoria) REFERENCES subcategorias(id_subcategoria)
+    CONSTRAINT fk_artigo_autor FOREIGN KEY (id_autor) REFERENCES usuarios(id_usuario) ON DELETE CASCADE,
+    CONSTRAINT fk_artigo_subcat FOREIGN KEY (id_subcategoria) REFERENCES subcategorias(id_subcategoria) ON DELETE CASCADE
 );
 
 CREATE TABLE artigos_subtitulos (
     id_subtitulo INT AUTO_INCREMENT PRIMARY KEY,
     ordem_subtitulo INT NOT NULL,
-    texto_subtitulo TEXT NOT NULL,
-    img_subtitulo VARCHAR(100) NULL,
-    legenda_img_subtitulo VARCHAR (150) NULL,
+    nome_subtitulo VARCHAR(100) NOT NULL,
     
     id_artigo INT NOT NULL,
     
     CONSTRAINT fk_as_artigo FOREIGN KEY (id_artigo) REFERENCES artigos(id_artigo) ON DELETE CASCADE
+);
+
+CREATE TABLE artigos_blocos (
+    id_bloco INT AUTO_INCREMENT PRIMARY KEY,
+    ordem_bloco INT NOT NULL,
+    tipo_bloco ENUM('texto', 'imagem') NOT NULL,
+    conteudo_texto TEXT NULL,
+    img_bloco VARCHAR(100) NULL,
+    legenda_img_bloco VARCHAR(150) NULL,
+    
+    id_subtitulo INT NOT NULL,
+    
+    CONSTRAINT fk_ab_subtitulo FOREIGN KEY (id_subtitulo) REFERENCES artigos_subtitulos(id_subtitulo) ON DELETE CASCADE
 );
 
 -- ==========================================================
@@ -157,7 +171,7 @@ CREATE TABLE favoritos_salvos (
     tipo_fs ENUM('favorito', 'salvo'),
     data_interacao DATETIME DEFAULT CURRENT_TIMESTAMP,
     
-	id_usuario INT,
+	id_usuario INT NOT NULL,
     
     PRIMARY KEY (id_usuario, id_referencia, secao_fs, tipo_fs),
     

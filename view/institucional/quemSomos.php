@@ -2,12 +2,14 @@
 include 'view/include/cabecalho.php'; 
 ?>
 
-<div class="titulo">
-    <h1 class="titulo_bolinha">Quem Somos</h1>
+<!-- A FAZER -->
+
+<div class="titulo-geral">
+    <h1 class="titulo-bolinha">Quem Somos</h1>
 </div>
 
-<div class="subtitulo">
-    <p>Um pouco sobre os criadores do site.</p>
+<div class="subtitulo-geral">
+    Um pouco sobre os criadores do site.
 </div>
 
 <?php 

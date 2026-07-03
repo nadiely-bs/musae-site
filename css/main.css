@@ -8,10 +8,13 @@
 @import url('componentes/btn_filtros.css');
 @import url('componentes/listagem_filtros.css');
 @import url('componentes/links_subcategorias.css');
+@import url('componentes/modal_login.css');
 
 /* páginas e tipos específicos */
 @import url('paginas/home.css');
 @import url('paginas/formulario.css');
 @import url('paginas/glossario.css');
-@import url('paginas/listagem_receitas.css');
-@import url('paginas/listagem_blog.css');
+@import url('paginas/minha_conta.css');
+@import url('paginas/listagem_receitas_artigos.css');
+@import url('paginas/detalhes_receita.css');
+@import url('paginas/detalhes_artigo.css');
